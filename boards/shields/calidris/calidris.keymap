@@ -72,6 +72,15 @@
 			key-positions = <11 12>;
 			bindings = <&kp LC(Y)>;
 		};
+		
+		combo_reset1 {
+			key-positions = <30 31 4>;
+			bindings = <&bootloader>;
+		};
+		combo_reset2 {
+			key-positions = <34 35 5>;
+			bindings = <&bootloader>;
+		};
 };
 
  lt_hp: layer_tap_hold_preferred {
@@ -113,16 +122,16 @@
 
         number_layer {
             bindings = <
-			   &trans   &kp N7 &kp N8   &kp N9   &kp DE_TILDE   	&kp CARET 		&trans  &trans 	&trans				&trans
-			   &trans   &kp N4 &kp N5   &kp N6   &kp N0      		&trans 			&kp DE_A_UMLAUT &kp DE_O_UMLAUT   	&kp DE_U_UMLAUT  	&kp DE_CAPITAL_SZ 
-			   &kp N0   &kp N1 &kp N2   &kp N3   &kp DE_PIPE     	&trans 			&kp LC(C)  		&kp LC(V) 			&kp DE_RBRC 		&kp DE_PIPE 
+			   &bt BT_CLR   &kp N7 &kp N8   &kp N9   &kp DE_TILDE   	&kp CARET 		&trans  &trans 	&trans				&trans
+			   &bt BT_SEL 0   &kp N4 &kp N5   &kp N6   &kp N0      		&trans 			&kp DE_A_UMLAUT &kp DE_O_UMLAUT   	&kp DE_U_UMLAUT  	&kp DE_CAPITAL_SZ 
+			   &bt BT_SEL 1   &kp N1 &kp N2   &kp N3   &kp DE_PIPE     	&trans 			&kp LC(C)  		&kp LC(V) 			&kp DE_RBRC 		&kp DE_PIPE 
 										 &trans &trans   &trans   	&kp DE_BSLH    	&kp DE_PIPE    	&kp DE_POUND 
             >;
         };
 				
         function_layer {
             bindings = <
-			   &kp F12   &kp F7 &kp F8 	 &kp F9   &kp RC(RS(P))   &trans 		&kp AMPS  		&msc SCRL_UP 	&bt BT_CLR  		&bt BT_SEL 0
+			   &kp F12   &kp F7 &kp F8 	 &kp F9   &kp RC(RS(P))   &trans 		&kp AMPS  		&msc SCRL_UP 	&bt BT_SEL 0  		&bt BT_CLR
 			   &kp F11   &kp F4 &kp F5   &kp F6   &trans      	  &msc SCRL_UP 	&msc SCRL_LEFT 	&msc SCRL_RIGHT	&bt BT_SEL 1  		&bt BT_SEL 2 
 			   &kp F10   &kp F1 &kp F2   &kp F3   &kp LS(LA(Y))   &kp C_MUTE 	&kp C_PREV  	&kp C_NEXT  	&kp C_VOL_DN 	&kp C_VOL_UP
 										 &trans &trans   &trans   &trans   &trans    &trans 
