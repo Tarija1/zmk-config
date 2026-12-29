@@ -1,21 +1,20 @@
-manifest:
+mmanifest:
   remotes:
-    - name: zmkfirmware
-      url-base: https://github.com
-    - name: hitsmaxft
-      url-base: https://github.com
-    - name: caksoylar
+    - name: github
       url-base: https://github.com
   projects:
     - name: zmk
-      remote: zmkfirmware
+      remote: github
+      repo-path: zmkfirmware/zmk
       revision: main
       import: app/west.yml
     - name: zmk-keyboard-cornix
-      remote: hitsmaxft
+      remote: github
+      repo-path: hitsmaxft/zmk-keyboard-cornix
       revision: v3.0.0
     - name: zmk-rgbled-widget
-      remote: caksoylar
+      remote: github
+      repo-path: caksoylar/zmk-rgbled-widget
       revision: main
   self:
     path: config
