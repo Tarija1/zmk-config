@@ -1,0 +1,155 @@
+/*
+ * Copyright (c) 2020 The ZMK Contributors
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/pointing.h>
+#include "keys_de.h"
+
+#define BASE 0
+#define NAVSYM 1
+#define NUMBER 2
+#define FUNCTION 3
+
+/ {
+    behaviors {
+        // Für Shift (F/J): Schnell (130ms)
+        hm_fast: homerow_mods_fast {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <130>;
+            quick-tap-ms = <0>;
+            flavor = "balanced";
+            bindings = <&kp>, <&kp>;
+        };
+
+        // Standard Homerow Mods (D/S/K/L): 200ms
+        hm: homerow_mods_std {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <0>;
+            flavor = "balanced";
+            bindings = <&kp>, <&kp>;
+        };
+
+        // Für GUI (A/Plus): Langsam (700ms)
+        hm_slow: homerow_mods_slow {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <700>;
+            quick-tap-ms = <0>;
+            flavor = "balanced";
+            bindings = <&kp>, <&kp>;
+        };
+
+        // Layer-Tap mit Quick-Tap für Tastenwiederholung
+        lt_hp: layer_tap_hold_preferred {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&mo>, <&kp>;
+        };
+    };
+
+    combos {
+        compatible = "zmk,combos";
+        timeout-ms = <50>;
+
+        // F + J -> Caps Lock
+        combo_caps {
+            key-positions = <16 19>;
+            bindings = <&kp CAPS>;
+        };
+
+        // J + K -> Space
+        combo_space {
+            key-positions = <19 20>;
+            bindings = <&kp SPACE>;
+        };
+
+        // D + F -> Enter
+        combo_enter {
+            key-positions = <15 16>;
+            bindings = <&kp ENTER>;
+        };
+
+        // W + E -> Strg+Z (Undo)
+        combo_undo {
+            key-positions = <2 3>;
+            bindings = <&kp LC(Z)>;
+        };
+
+        // S + D -> Strg+Y (Redo)
+        combo_redo {
+            key-positions = <14 15>;
+            bindings = <&kp LC(Y)>;
+        };
+
+        // Linke Daumentasten (ESC + TAB) + T -> Bootloader links
+        combo_reset_left {
+            key-positions = <41 42 5>;
+            bindings = <&bootloader>;
+        };
+
+        // Rechte Daumentasten (BSPC + DEL) + Y -> Bootloader rechts
+        combo_reset_right {
+            key-positions = <45 46 6>;
+            bindings = <&bootloader>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            display-name = "Base";
+            bindings = <
+&kp TAB    &kp Q            &kp W           &kp E         &kp R             &kp T                        &kp Y           &kp U              &kp I         &kp O               &kp P                 &kp DE_U_UMLAUT
+&kp ESC    &hm_slow LGUI A  &hm LALT S      &hm LCTRL D   &hm_fast LSHFT F  &kp G                        &kp H           &hm_fast RSHFT J   &hm RCTRL K   &hm RALT L          &hm_slow RGUI DE_PLUS &kp DE_O_UMLAUT
+&tog 1     &kp Z            &mt LC(LSFT) X  &kp C         &kp V             &kp B         &none  &none   &kp N           &kp M              &kp DE_COMMA  &mt LC(LSFT) DE_DOT &kp DE_FSLH           &kp DE_A_UMLAUT
+&none      &none            &none           &lt 3 ESCAPE  &lt_hp 2 TAB      &lt_hp 1 SPACE               &lt_hp 3 ENTER  &lt_hp 2 BACKSPACE &lt_hp 1 DELETE &none             &none                 &none
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+        };
+
+        symbolNav_layer {
+            display-name = "NavSym";
+            bindings = <
+&trans  &kp PAGE_UP    &kp LC(LEFT)  &kp UP      &kp LC(RIGHT)  &kp DE_LT                  &kp DE_BSLH  &kp DE_LBKT  &kp DE_RBKT  &kp DE_AT    &kp DE_DLLR   &kp DE_CAPITAL_SZ
+&trans  &kp PAGE_DOWN  &kp LEFT      &kp DOWN    &kp RIGHT      &kp DE_GT                  &kp DE_DQT   &kp DE_LPAR  &kp DE_RPAR  &kp DE_EXCL  &kp DE_EQUAL  &trans
+&trans  &trans         &kp HOME      &kp INSERT  &kp END        &kp DE_ACUTE &trans &trans &kp DE_APOS  &kp DE_LBRC  &kp DE_RBRC  &kp DE_POUND &kp DE_AMPS   &trans
+&none   &none          &none         &trans      &trans         &trans                     &kp DE_FSLH  &kp DE_STAR  &kp DE_QMARK &none        &none         &none
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+        };
+
+        number_layer {
+            display-name = "Number";
+            bindings = <
+&trans  &bt BT_CLR    &kp N7  &kp N8  &kp N9  &kp DE_TILDE                 &kp CARET   &trans       &trans       &trans       &trans             &trans
+&trans  &bt BT_SEL 0  &kp N4  &kp N5  &kp N6  &kp N0                       &trans      &trans       &trans       &trans       &kp DE_CAPITAL_SZ  &trans
+&trans  &bt BT_SEL 1  &kp N1  &kp N2  &kp N3  &kp DE_PIPE   &trans  &trans &trans      &kp LC(C)    &kp LC(V)    &kp DE_RBRC  &kp DE_PIPE        &trans
+&none   &none         &none   &trans  &trans  &trans                       &kp DE_BSLH &kp DE_PIPE  &kp DE_POUND &none        &none              &none
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+        };
+
+        function_layer {
+            display-name = "Function";
+            bindings = <
+&trans  &kp F12  &kp F7  &kp F8  &kp F9  &kp RC(RS(P))                 &trans        &kp AMPS        &msc SCRL_UP     &bt BT_SEL 0  &bt BT_CLR    &trans
+&trans  &kp F11  &kp F4  &kp F5  &kp F6  &trans                        &msc SCRL_UP  &msc SCRL_LEFT  &msc SCRL_RIGHT  &bt BT_SEL 1  &bt BT_SEL 2  &trans
+&trans  &kp F10  &kp F1  &kp F2  &kp F3  &kp LS(LA(Y))  &trans  &trans &kp C_MUTE    &kp C_PREV      &kp C_NEXT       &kp C_VOL_DN  &kp C_VOL_UP  &trans
+&none   &none    &none   &trans  &trans  &trans                        &trans        &trans          &trans           &none         &none         &none
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+        };
+    };
+};
