@@ -14,7 +14,7 @@ manifest:
       revision: v3.0.0
     - name: zmk-rgbled-widget
       remote: github
-      repo-path: caksoylar/zmk-rgbled-widget
+      repo-path: hitsmaxft/zmk-rgbled-widget
       revision: main
   self:
     path: config
