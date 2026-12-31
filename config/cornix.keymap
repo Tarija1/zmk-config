@@ -99,10 +99,10 @@
         default_layer {
             display-name = "Base";
             bindings = <
-&kp ESC    &none            &kp W           &kp E         &kp R             &kp T                        &kp Y           &kp U              &kp I         &kp O               &none                 &none
+&kp ESC    &none            &kp W           &kp E         &kp R             &kp T                        &kp Y           &kp U              &kp I         &kp O               &none                 &kp DE_CAPITAL_SZ
 &kp TAB    &kp Q            &hm LALT S      &hm LCTRL D   &hm_fast LSHFT F  &kp G                        &kp H           &hm_fast RSHFT J   &hm RCTRL K   &hm RALT L          &kp P                 &kp DE_U_UMLAUT
 &none      &hm_slow LGUI A  &mt LC(LSFT) X  &kp C         &kp V             &kp B         &none  &none   &kp N           &kp M              &kp DE_COMMA  &mt LC(LSFT) DE_DOT &hm_slow RGUI DE_PLUS &kp DE_O_UMLAUT
-&none      &kp Z            &none           &lt 3 ESCAPE  &lt_hp 2 TAB      &lt_hp 1 SPACE               &lt_hp 3 ENTER  &lt_hp 2 BACKSPACE &lt_hp 1 DELETE &none             &kp DE_FSLH           &kp DE_A_UMLAUT
+&none      &kp Z            &none           &lt 3 ESCAPE  &lt_hp 2 TAB      &lt_hp 1 SPACE               &lt_hp 3 ENTER  &lt_hp 2 BACKSPACE &lt_hp 1 DELETE &none             &kp DE_MINUS           &kp DE_A_UMLAUT
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
@@ -110,9 +110,9 @@
         symbolNav_layer {
             display-name = "NavSym";
             bindings = <
-&trans  &kp PAGE_UP    &kp LC(LEFT)  &kp UP      &kp LC(RIGHT)  &kp DE_LT                  &kp DE_BSLH  &kp DE_LBKT  &kp DE_RBKT  &kp DE_AT    &trans   	&kp DE_CAPITAL_SZ
-&trans  &kp PAGE_DOWN  &kp LEFT      &kp DOWN    &kp RIGHT      &kp DE_GT                  &kp DE_DQT   &kp DE_LPAR  &kp DE_RPAR  &kp DE_EXCL  &kp DE_DLLR  &trans
-&trans  &trans         &kp HOME      &kp INSERT  &kp END        &kp DE_ACUTE &trans &trans &kp DE_APOS  &kp DE_LBRC  &kp DE_RBRC  &kp DE_POUND &kp DE_EQUAL &trans
+&trans  &trans	       &kp LC(LEFT)  &kp UP      &kp LC(RIGHT)  &kp DE_LT                  &kp DE_BSLH  &kp DE_LBKT  &kp DE_RBKT  &kp DE_AT    &trans   	&trans
+&trans  &kp PAGE_UP    &kp LEFT      &kp DOWN    &kp RIGHT      &kp DE_GT                  &kp DE_DQT   &kp DE_LPAR  &kp DE_RPAR  &kp DE_EXCL  &kp DE_DLLR  &trans
+&trans  &kp PAGE_DOWN  &kp HOME      &kp INSERT  &kp END        &kp DE_ACUTE &trans &trans &kp DE_APOS  &kp DE_LBRC  &kp DE_RBRC  &kp DE_PRCNT &kp DE_EQUAL &trans
 &none   &none          &none         &trans      &trans         &trans                     &kp DE_FSLH  &kp DE_STAR  &kp DE_QMARK &none        &kp DE_AMPS  &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
@@ -122,7 +122,7 @@
             display-name = "Number";
             bindings = <
 &trans  &trans        &kp N7  &kp N8  &kp N9  &kp DE_TILDE                 &kp DE_CARET  &kp DE_DEG       &trans           &trans           &trans             &trans
-&trans  &trans        &kp N4  &kp N5  &kp N6  &kp N0                       &trans        &kp DE_A_UMLAUT  &kp DE_O_UMLAUT  &kp DE_U_UMLAUT  &trans  		   &trans
+&trans  &trans        &kp N4  &kp N5  &kp N6  &kp N0                       &trans        &kp DE_A_UMLAUT  &kp DE_O_UMLAUT  &kp DE_U_UMLAUT  &kp DE_CAPITAL_SZ  &trans
 &trans  &trans        &kp N1  &kp N2  &kp N3  &kp DE_PIPE   &trans  &trans &trans        &kp LC(C)        &kp LC(V)        &kp DE_RBRC      &kp DE_CAPITAL_SZ  &trans
 &trans  &trans        &none   &trans  &trans  &trans                       &kp DE_BSLH   &kp DE_PIPE      &kp DE_POUND     &none            &kp DE_PIPE        &none
             >;
