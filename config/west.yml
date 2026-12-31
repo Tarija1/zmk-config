@@ -16,5 +16,9 @@ manifest:
       remote: github
       repo-path: hitsmaxft/zmk-rgbled-widget
       revision: main
+    - name: zmk-locale-generator
+      remote: github
+      repo-path: joelspadin/zmk-locale-generator
+      revision: main
   self:
     path: config
